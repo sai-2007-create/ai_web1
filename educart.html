@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduCart — School Stationery & Supplies, Delivered</title>
+<meta name="description" content="EduCart is your one-stop shop for school bags, books, notebooks, pencils, compasses and calculators — quality supplies for every student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="notice-strip">📚 Back-to-School Sale — Flat 15% off on all notebook sets this week!</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><span class="logo-mark">✏️</span> EduCart</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-pill" onclick="openCart()" aria-label="Open cart">
+      🛒 Cart <span class="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- BANNER -->
+  <section class="banner">
+    <img src="https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1600&q=80" alt="Open notebook with pen and pencils on a desk">
+    <div class="banner-caption">
+      <span class="eyebrow">Welcome to EduCart</span>
+      <h1>Everything Your Student Needs,<br>In One Cart</h1>
+      <p>Books, notebooks, bags, and stationery — handpicked for quality, priced for every parent's budget.</p>
+    </div>
+    <div class="torn-edge bottom"></div>
+  </section>
+
+  <!-- INTRO FEATURES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why EduCart</span>
+        <h2>Shopping for school, simplified</h2>
+        <p>We pack three things into every order: genuine quality, fair prices, and a delivery you can count on before the first bell rings.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="icon-wrap">📦</div>
+          <h3>Curated Supply Kits</h3>
+          <p>Pre-bundled stationery sets by grade level, so you never miss an item on the school list.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap">🚚</div>
+          <h3>Fast, Tracked Delivery</h3>
+          <p>Doorstep delivery within 2–4 days, with live tracking from our warehouse to your home.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap">💸</div>
+          <h3>Honest Pricing</h3>
+          <p>No inflated MRPs — we work directly with manufacturers to keep prices fair year-round.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY SPLIT 1 -->
+  <section class="section alt">
+    <div class="container">
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1774977867285-3c55012e1a56?auto=format&fit=crop&w=900&q=80" alt="Colourful school backpacks on display">
+        <div>
+          <span class="eyebrow">Bags & Backpacks</span>
+          <h2>Bags built for the long school run</h2>
+          <p>Padded straps, water-resistant fabric, and room for every textbook — our backpacks are tested for daily classroom-to-home wear.</p>
+          <a href="products.html#bags" class="btn btn-primary">Shop School Bags</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY SPLIT 2 -->
+  <section class="section">
+    <div class="container">
+      <div class="split reverse">
+        <img src="https://images.unsplash.com/photo-1574607383077-47ddc2dc51c4?auto=format&fit=crop&w=900&q=80" alt="White scientific calculator">
+        <div>
+          <span class="eyebrow">Books & Geometry Sets</span>
+          <h2>From first notebook to final exam</h2>
+          <p>Ruled notebooks, geometry compass sets, and scientific calculators — stocked for every subject, every grade.</p>
+          <a href="products.html#books" class="btn btn-primary">Shop Books & Tools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="grid-4">
+        <div><div class="stat-num">50K+</div><div class="stat-label">Happy Students</div></div>
+        <div><div class="stat-num">1,200+</div><div class="stat-label">Products Listed</div></div>
+        <div><div class="stat-num">300+</div><div class="stat-label">Partner Schools</div></div>
+        <div><div class="stat-num">4.8★</div><div class="stat-label">Average Rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Bestsellers</span>
+        <h2>This week's most-added supplies</h2>
+        <p>A quick look at what's filling carts right now. See the full range on our Products page.</p>
+      </div>
+      <div class="grid-4" id="homeFeatured"></div>
+      <div class="center-cta">
+        <a href="products.html" class="btn btn-outline">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Parents Say</span>
+        <h2>Trusted by families across the city</h2>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="icon-wrap">⭐</div>
+          <h3>"Saved me a weekend"</h3>
+          <p>Ordered the whole Grade 5 supply list in one go — everything arrived in two days, perfectly packed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap">⭐</div>
+          <h3>"Great quality bags"</h3>
+          <p>The backpack we bought has survived a full year of daily use, rain included. Buying another for next year.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrap">⭐</div>
+          <h3>"Calculator just right"</h3>
+          <p>Needed a scientific calculator for my daughter's exams — EduCart's recommendation matched the school's spec exactly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Ready for the new term?</h2>
+        <p>Build your child's supply kit in minutes — bags, books, and stationery, all in one cart.</p>
+        <a href="products.html" class="btn btn-secondary">Start Shopping</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">✏️</span> EduCart</a>
+        <p>Your neighbourhood school supply store, now online. Quality stationery, fair prices, fast delivery.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="products.html#books">Books & Notebooks</a></li>
+          <li><a href="products.html#bags">School Bags</a></li>
+          <li><a href="products.html#stationery">Stationery</a></li>
+          <li><a href="products.html#tools">Calculators & Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 12 Lakeview Road, Kolhapur, MH</li>
+          <li>📞 +91 98765 43210</li>
+          <li>✉️ hello@educart.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EduCart. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-drawer-head">
+    <h3>Your Cart</h3>
+    <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-drawer-foot">
+    <div class="cart-subtotal-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <button class="btn btn-primary btn-block" onclick="showToast('This is a demo — checkout is not connected to payment.')">Proceed to Checkout</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="cart.js"></script>
+<script src="products-data.js"></script>
+<script>
+  // Show 4 featured products on the home page
+  const featured = PRODUCTS.slice(0, 4);
+  document.getElementById('homeFeatured').innerHTML = featured.map(renderProductCard).join('');
+</script>
+</body>
+</html>
