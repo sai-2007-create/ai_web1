@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriVeg – Plant-Powered Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1B4332;
+    --green-mid: #2D6A4F;
+    --green-bright: #52B788;
+    --lime: #B7E4C7;
+    --cream: #FDFAF4;
+    --warm-white: #F8F5EE;
+    --earth: #9C6B3C;
+    --gold: #D4A853;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(27,67,50,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(82,183,136,0.2);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; text-decoration: none;
+  }
+  .nav-logo-svg { width: 42px; height: 42px; flex-shrink: 0; }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem; font-weight: 900;
+    color: #fff; letter-spacing: -0.5px; line-height: 1;
+  }
+  .nav-logo-text span { color: var(--green-bright); }
+  .nav-logo-tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.58rem; font-weight: 500; color: rgba(255,255,255,0.5);
+    letter-spacing: 2px; text-transform: uppercase; display: block; margin-top: 1px;
+  }
+  .nav-links { display: flex; gap: 8px; list-style: none; }
+  .nav-links li a {
+    display: block; padding: 8px 18px;
+    color: rgba(255,255,255,0.82);
+    text-decoration: none; font-size: 0.92rem; font-weight: 500;
+    border-radius: 6px; transition: all 0.22s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links li a:hover, .nav-links li a.active {
+    color: #fff; background: rgba(82,183,136,0.2);
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── BANNER ── */
+  .banner {
+    position: relative; width: 100%; height: 92vh; min-height: 560px;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    filter: brightness(0.55) saturate(1.1);
+  }
+  .banner-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(27,67,50,0.55) 0%, rgba(0,0,0,0.25) 60%, rgba(212,168,83,0.15) 100%);
+  }
+  .banner-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 24px; max-width: 860px;
+  }
+  .banner-eyebrow {
+    display: inline-block;
+    background: rgba(82,183,136,0.25); border: 1px solid rgba(82,183,136,0.6);
+    color: var(--green-bright); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 6px 20px; border-radius: 100px; margin-bottom: 22px;
+  }
+  .banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 900;
+    color: #fff; line-height: 1.1; margin-bottom: 20px;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  }
+  .banner-title em { font-style: italic; color: var(--gold); }
+  .banner-subtitle {
+    font-size: clamp(1rem, 2vw, 1.22rem); color: rgba(255,255,255,0.88);
+    font-weight: 300; line-height: 1.7; max-width: 620px; margin: 0 auto 34px;
+  }
+  .btn-primary {
+    display: inline-block; padding: 15px 38px;
+    background: var(--green-bright); color: var(--green-deep);
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.5px;
+    border: none; border-radius: 8px; cursor: pointer; text-decoration: none;
+    transition: all 0.22s; margin: 0 8px 8px;
+  }
+  .btn-primary:hover { background: #74c69d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(82,183,136,0.4); }
+  .btn-outline {
+    display: inline-block; padding: 14px 36px;
+    background: transparent; color: #fff;
+    font-weight: 600; font-size: 0.95rem;
+    border: 2px solid rgba(255,255,255,0.6); border-radius: 8px;
+    cursor: pointer; text-decoration: none; transition: all 0.22s; margin: 0 8px 8px;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 90px 48px; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--green-mid); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 700;
+    color: var(--green-deep); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;
+    max-width: 640px;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--green-bright), var(--gold));
+    border-radius: 2px; margin: 20px 0 36px;
+  }
+
+  /* ── HOME PAGE ── */
+  /* Feature strip */
+  .features-strip {
+    background: var(--green-deep);
+    padding: 56px 48px;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 40px;
+  }
+  .feature-item { text-align: center; }
+  .feature-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(82,183,136,0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; font-size: 1.8rem;
+  }
+  .feature-item h3 { color: #fff; font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+  .feature-item p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.6; }
+
+  /* Why section */
+  .why-section { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .why-image { border-radius: 20px; overflow: hidden; position: relative; }
+  .why-image img { width: 100%; height: 500px; object-fit: cover; display: block; }
+  .why-image-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--green-deep); color: #fff;
+    border-radius: 14px; padding: 16px 22px;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .why-image-badge strong { display: block; font-size: 1.6rem; font-family: 'Playfair Display', serif; color: var(--gold); }
+  .stat-row { display: flex; gap: 40px; margin-top: 40px; }
+  .stat-item strong { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green-mid); display: block; }
+  .stat-item span { font-size: 0.85rem; color: var(--text-light); }
+
+  /* Recipe teaser grid */
+  .recipe-grid-section { background: var(--cream); }
+  .recipe-grid-section .section-header { margin-bottom: 48px; }
+  .recipe-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .recipe-card {
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s; background: #fff;
+  }
+  .recipe-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
+  .recipe-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .recipe-card-body { padding: 22px; }
+  .recipe-tag {
+    display: inline-block; background: var(--lime); color: var(--green-deep);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px; margin-bottom: 10px;
+  }
+  .recipe-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-deep); margin-bottom: 8px; }
+  .recipe-card-body p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  .recipe-meta { display: flex; gap: 16px; margin-top: 14px; font-size: 0.8rem; color: var(--text-light); }
+  .recipe-meta span::before { margin-right: 4px; }
+
+  /* Testimonial */
+  .testimonial-section { background: var(--green-deep); text-align: center; padding: 80px 48px; }
+  .testimonial-section .section-label { color: var(--green-bright); }
+  .testimonial-section .section-title { color: #fff; max-width: 700px; margin: 0 auto 48px; }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px; padding: 32px 28px; text-align: left;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-card p { color: rgba(255,255,255,0.82); font-size: 0.94rem; line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green-bright); }
+  .author-info strong { display: block; color: #fff; font-size: 0.88rem; }
+  .author-info span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+
+  /* CTA band */
+  .cta-band {
+    background: linear-gradient(135deg, var(--green-bright) 0%, var(--green-mid) 100%);
+    padding: 80px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .cta-band h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green-deep); max-width: 520px; line-height: 1.3; }
+  .btn-dark { display: inline-block; padding: 15px 38px; background: var(--green-deep); color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none; transition: all 0.22s; }
+  .btn-dark:hover { background: #0d2b1e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+  /* ── ABOUT PAGE ── */
+  .about-intro { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .about-intro img { border-radius: 20px; width: 100%; height: 460px; object-fit: cover; }
+  .values-section { background: var(--cream); }
+  .values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 48px; }
+  .value-card {
+    background: #fff; border-radius: 18px; padding: 36px 28px;
+    border-left: 4px solid var(--green-bright);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .value-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .value-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-deep); margin-bottom: 10px; }
+  .value-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+  .team-section { background: var(--green-deep); padding: 90px 48px; }
+  .team-section .section-label { color: var(--green-bright); }
+  .team-section .section-title { color: #fff; }
+  .team-section .divider { background: linear-gradient(90deg, var(--green-bright), var(--gold)); }
+  .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 48px; }
+  .team-card { text-align: center; }
+  .team-card img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--green-bright); margin-bottom: 18px; }
+  .team-card h3 { color: #fff; font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .team-card span { color: var(--green-bright); font-size: 0.85rem; }
+  .team-card p { color: rgba(255,255,255,0.62); font-size: 0.86rem; line-height: 1.65; margin-top: 12px; }
+
+  /* ── MEAL PLANS PAGE ── */
+  .plans-intro { background: var(--warm-white); text-align: center; padding: 80px 48px; }
+  .plans-intro .section-body { margin: 0 auto; }
+  .plans-grid-section { background: var(--cream); padding: 80px 48px; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  .plan-card {
+    background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .plan-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+  .plan-card.featured { border: 3px solid var(--green-bright); }
+  .plan-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--gold); color: var(--green-deep);
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    padding: 5px 14px; border-radius: 100px;
+  }
+  .plan-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .plan-body { padding: 28px 28px 32px; }
+  .plan-body h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green-deep); margin-bottom: 8px; }
+  .plan-body .tagline { font-size: 0.88rem; color: var(--earth); font-weight: 500; margin-bottom: 14px; }
+  .plan-body p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+  .plan-features { list-style: none; margin-bottom: 26px; }
+  .plan-features li { font-size: 0.87rem; color: var(--text-mid); padding: 6px 0; border-bottom: 1px solid #F0EDE8; display: flex; gap: 10px; }
+  .plan-features li::before { content: "✓"; color: var(--green-bright); font-weight: 700; flex-shrink: 0; }
+  .plan-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green-mid); margin-bottom: 20px; }
+  .plan-price small { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-light); }
+  .btn-plan { display: block; text-align: center; padding: 13px; background: var(--green-deep); color: #fff; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .btn-plan:hover { background: var(--green-mid); }
+  .btn-plan.outline-plan { background: transparent; border: 2px solid var(--green-mid); color: var(--green-mid); }
+  .btn-plan.outline-plan:hover { background: var(--green-mid); color: #fff; }
+
+  /* weekly schedule */
+  .schedule-section { background: var(--green-deep); padding: 90px 48px; }
+  .schedule-section .section-label { color: var(--green-bright); }
+  .schedule-section .section-title { color: #fff; margin-bottom: 48px; }
+  .schedule-table { width: 100%; border-collapse: collapse; }
+  .schedule-table th { background: rgba(82,183,136,0.15); color: var(--green-bright); padding: 14px 20px; text-align: left; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; }
+  .schedule-table td { padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.78); font-size: 0.9rem; }
+  .schedule-table tr:hover td { background: rgba(255,255,255,0.04); }
+  .meal-type { font-weight: 600; color: var(--gold); }
+
+  /* ── RECIPES PAGE ── */
+  .recipes-filter { background: var(--warm-white); padding: 60px 48px 40px; }
+  .filter-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+  .filter-btn {
+    padding: 10px 24px; border-radius: 100px;
+    border: 2px solid var(--green-mid); color: var(--green-mid);
+    background: transparent; font-weight: 600; font-size: 0.88rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--green-mid); color: #fff; }
+  .recipes-big-grid { background: var(--cream); padding: 60px 48px 90px; }
+  .recipes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  .recipe-full-card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .recipe-full-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(0,0,0,0.13); }
+  .recipe-full-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .recipe-full-card .card-body { padding: 24px 24px 28px; }
+  .recipe-full-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-deep); margin-bottom: 10px; }
+  .recipe-full-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 16px; }
+  .recipe-stats { display: flex; gap: 20px; font-size: 0.8rem; color: var(--text-light); }
+  .recipe-stats span { display: flex; align-items: center; gap: 5px; }
+  .difficulty { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; }
+  .easy { background: #D1FAE5; color: #065F46; }
+  .medium { background: #FEF3C7; color: #92400E; }
+  .hard { background: #FCE7F3; color: #9D174D; }
+
+  /* newsletter */
+  .newsletter-section { background: linear-gradient(135deg, #52B788 0%, #2D6A4F 100%); padding: 80px 48px; text-align: center; }
+  .newsletter-section h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #fff; margin-bottom: 12px; }
+  .newsletter-section p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 36px; }
+  .email-form { display: flex; max-width: 500px; margin: 0 auto; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+  .email-form input { flex: 1; padding: 16px 22px; border: none; font-size: 0.95rem; font-family: 'DM Sans',sans-serif; outline: none; }
+  .email-form button { padding: 16px 28px; background: var(--green-deep); color: #fff; border: none; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: 'DM Sans',sans-serif; transition: background 0.2s; }
+  .email-form button:hover { background: #0d2b1e; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-layout { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 600px; }
+  .contact-info { background: var(--green-deep); padding: 80px 60px; }
+  .contact-info .section-label { color: var(--green-bright); }
+  .contact-info .section-title { color: #fff; margin-bottom: 16px; }
+  .contact-info .divider { background: linear-gradient(90deg, var(--green-bright), var(--gold)); }
+  .contact-info p { color: rgba(255,255,255,0.75); line-height: 1.8; font-size: 0.95rem; margin-bottom: 40px; }
+  .contact-detail { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+  .contact-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(82,183,136,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-detail-text strong { display: block; color: #fff; font-size: 0.9rem; margin-bottom: 4px; }
+  .contact-detail-text span { color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .contact-form-area { padding: 80px 60px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--green-deep); margin-bottom: 32px; }
+  .form-group { margin-bottom: 22px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 16px;
+    border: 2px solid #E8E4DC; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text-dark);
+    background: #fff; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green-bright); }
+  .form-group textarea { height: 130px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .submit-btn {
+    width: 100%; padding: 15px; background: var(--green-mid); color: #fff;
+    font-weight: 700; font-size: 1rem; border: none; border-radius: 8px;
+    cursor: pointer; font-family: 'DM Sans',sans-serif; transition: background 0.2s, transform 0.2s;
+  }
+  .submit-btn:hover { background: var(--green-deep); transform: translateY(-2px); }
+  .map-section { background: var(--cream); padding: 0; }
+  .map-placeholder {
+    height: 400px; background: linear-gradient(135deg, var(--lime) 0%, #95d5b2 100%);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+  }
+  .map-placeholder span { font-size: 3rem; }
+  .map-placeholder p { color: var(--green-deep); font-weight: 600; font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d2b1e; color: rgba(255,255,255,0.6);
+    padding: 60px 48px 32px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand .nav-logo { margin-bottom: 14px; gap: 8px; }
+  .footer-brand .nav-logo-text { font-size: 1.35rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: #fff; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.55); font-size: 0.86rem; text-decoration: none; transition: color 0.2s; cursor: pointer; }
+  .footer-col ul li a:hover { color: var(--green-bright); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.82rem; }
+  .social-row { display: flex; gap: 12px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; }
+  .social-btn:hover { background: var(--green-mid); }
+
+  /* Image error fallback */
+  img { background: #e8f5e9; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    section { padding: 60px 20px; }
+    .features-strip, .why-section, .recipe-mini-grid, .testimonial-grid,
+    .values-grid, .team-grid, .plans-grid, .recipes-grid, .contact-layout,
+    .footer-top { grid-template-columns: 1fr; }
+    .cta-band { flex-direction: column; }
+    .about-intro, .why-section { gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+      <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+      <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+      <circle cx="17" cy="39" r="0.8" fill="#D4A853" opacity="0.5"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Nutri<span>Veg</span></div>
+      <span class="nav-logo-tagline">Plant-Powered Living</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home'); return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+    <li><a href="#" onclick="showPage('meals'); return false;">Meal Plans</a></li>
+    <li><a href="#" onclick="showPage('recipes'); return false;">Recipes</a></li>
+    <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Banner -->
+  <div class="banner">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&q=85" alt="Fresh vegetables and healthy food">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-eyebrow">🌿 Plant-Powered Nutrition</div>
+      <h1 class="banner-title">Eat Plants.<br><em>Live Brilliantly.</em></h1>
+      <p class="banner-subtitle">Discover a world of vibrant vegetarian recipes, personalised meal plans, and expert nutrition guidance designed to nourish your body from the inside out.</p>
+      <a class="btn-primary" onclick="showPage('recipes'); return false;" href="#">Explore Recipes</a>
+      <a class="btn-outline" onclick="showPage('meals'); return false;" href="#">View Meal Plans</a>
+    </div>
+  </div>
+
+  <!-- Feature Strip -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon">🥗</div>
+      <h3>500+ Recipes</h3>
+      <p>From quick 15-minute meals to impressive dinner-party centrepieces, all 100% vegetarian.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📋</div>
+      <h3>Custom Meal Plans</h3>
+      <p>Personalised weekly plans tailored to your health goals, dietary needs, and taste preferences.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🧪</div>
+      <h3>Nutrition Tracking</h3>
+      <p>Every recipe comes with full macros and micronutrient breakdowns, reviewed by dietitians.</p>
+    </div>
+  </div>
+
+  <!-- Why NutriVeg -->
+  <section class="why-section">
+    <div class="why-image">
+      <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80" alt="Colourful vegetable bowl">
+      <div class="why-image-badge">
+        <strong>10K+</strong>
+        Happy members worldwide
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Why NutriVeg</p>
+      <h2 class="section-title">Food That Fuels the Life You Want</h2>
+      <div class="divider"></div>
+      <p class="section-body">We believe vegetarian eating should be exciting, effortless, and deeply nourishing. Every recipe on NutriVeg is crafted by professional chefs and verified by registered dietitians — so you never have to compromise between taste and health.</p>
+      <p class="section-body" style="margin-top:16px">Whether you are new to plant-based eating or a lifelong herbivore, our platform grows with you.</p>
+      <div class="stat-row">
+        <div class="stat-item"><strong>98%</strong><span>Member satisfaction</span></div>
+        <div class="stat-item"><strong>500+</strong><span>Recipes available</span></div>
+        <div class="stat-item"><strong>12+</strong><span>Expert dietitians</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  <section class="recipe-grid-section">
+    <div class="section-header">
+      <p class="section-label">Fresh This Week</p>
+      <h2 class="section-title">Recipes You'll Come Back To</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="recipe-mini-grid">
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Buddha bowl">
+        <div class="recipe-card-body">
+          <span class="recipe-tag">Bowl</span>
+          <h3>Rainbow Buddha Bowl</h3>
+          <p>Roasted chickpeas, sweet potato, tahini drizzle, and a rainbow of seasonal vegetables.</p>
+          <div class="recipe-meta"><span>⏱ 25 min</span><span>🔥 420 cal</span><span>⭐ 4.9</span></div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80" alt="Pasta primavera">
+        <div class="recipe-card-body">
+          <span class="recipe-tag">Pasta</span>
+          <h3>Spring Vegetable Pasta</h3>
+          <p>Al dente pappardelle tossed with asparagus, peas, lemon zest, and fresh ricotta.</p>
+          <div class="recipe-meta"><span>⏱ 20 min</span><span>🔥 510 cal</span><span>⭐ 4.8</span></div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Curry">
+        <div class="recipe-card-body">
+          <span class="recipe-tag">Curry</span>
+          <h3>Golden Lentil Dhal</h3>
+          <p>Warming red lentils simmered in coconut milk, turmeric, and toasted cumin seeds.</p>
+          <div class="recipe-meta"><span>⏱ 35 min</span><span>🔥 380 cal</span><span>⭐ 4.9</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <div class="testimonial-section">
+    <p class="section-label">Member Stories</p>
+    <h2 class="section-title">Lives Changed, One Plate at a Time</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"NutriVeg completely transformed how I cook. I lost 12 kg in four months and genuinely look forward to every meal — something I never thought possible."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&h=100&q=80" alt="Priya S">
+          <div class="author-info"><strong>Priya Sharma</strong><span>Mumbai, India</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"As a busy parent of three, the weekly meal plans are a lifesaver. Nutritious dinners on the table in under 30 minutes — the whole family loves them."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&q=80" alt="Emma R">
+          <div class="author-info"><strong>Emma Rodriguez</strong><span>Barcelona, Spain</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"My cholesterol dropped 30 points in three months following the Heart-Healthy plan. My doctor was stunned. I cannot recommend NutriVeg highly enough."</p>
+        <div class="testimonial-author">
+          <img class="avatar" src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=100&h=100&q=80" alt="David K">
+          <div class="author-info"><strong>David Kim</strong><span>Seoul, Korea</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Band -->
+  <div class="cta-band">
+    <h2>Ready to Start Your Plant-Powered Journey?</h2>
+    <a class="btn-dark" onclick="showPage('meals'); return false;" href="#">Explore Meal Plans →</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:14px">
+          <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:34px;height:34px">
+            <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+            <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+            <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+          </svg>
+          <div><div class="nav-logo-text" style="font-size:1.35rem">Nutri<span style="color:var(--green-bright)">Veg</span></div><span class="nav-logo-tagline">Plant-Powered Living</span></div>
+        </div>
+        <p>Empowering people worldwide to live healthier, happier lives through the extraordinary power of plant-based nutrition.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('meals')">Meal Plans</a></li>
+          <li><a onclick="showPage('recipes')">Recipes</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a>Nutrition Guide</a></li>
+          <li><a>Grocery Lists</a></li>
+          <li><a>Cooking Tips</a></li>
+          <li><a>Community Forum</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Privacy Policy</a></li>
+          <li><a>Terms of Use</a></li>
+          <li><a onclick="showPage('contact')">Get in Touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NutriVeg. All rights reserved. Made with 🌿 for a healthier world.</p>
+      <div class="social-row">
+        <div class="social-btn">🐦</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">📘</div>
+        <div class="social-btn">▶️</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="page-about" class="page">
+
+  <!-- Banner -->
+  <div class="banner" style="height:70vh">
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600&q=85" alt="Fresh vegetables spread">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-eyebrow">🌱 Our Story</div>
+      <h1 class="banner-title">Rooted in <em>Purpose.</em><br>Grown with Passion.</h1>
+      <p class="banner-subtitle">We are a team of chefs, dietitians, and plant-lovers on a mission to make vegetarian eating joyful for everyone.</p>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="about-intro">
+    <img src="nutriveg.png" alt="Team cooking together">
+    <div>
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">Born from a Belief That Food is Medicine</h2>
+      <div class="divider"></div>
+      <p class="section-body">NutriVeg was founded in 2018 by nutritionist Ananya Mehta and chef Rohan Kapoor after they witnessed firsthand how a shift to plant-based eating transformed the health of their families. They built this platform so anyone, anywhere, could access the same life-changing knowledge — beautifully presented, scientifically sound, and simply delicious.</p>
+      <p class="section-body" style="margin-top:16px">Today, NutriVeg serves over 10,000 members across 40 countries, with a growing library of recipes, plans, and expert content updated every single week.</p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <p class="section-label">What Drives Us</p>
+    <h2 class="section-title">Our Core Values</h2>
+    <div class="divider"></div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <h3>Sustainability First</h3>
+        <p>Every recipe is designed with a low environmental footprint. We partner with local and seasonal producers to minimise food miles and maximise freshness.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔬</div>
+        <h3>Science-Backed</h3>
+        <p>Our nutrition information is reviewed by a panel of registered dietitians and updated to reflect the latest peer-reviewed research.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Inclusive & Accessible</h3>
+        <p>We design for every budget, every kitchen size, and every skill level — because great plant-based food should not be a luxury.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h3>Community-Centred</h3>
+        <p>Our members shape what we build next. From recipe votes to forum discussions, your voice directly influences our direction.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">✨</div>
+        <h3>Joyful Eating</h3>
+        <p>We reject the idea that healthy eating is about restriction. Every meal we create is designed to be genuinely, deeply satisfying.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📚</div>
+        <h3>Continuous Learning</h3>
+        <p>We publish new content weekly — recipes, articles, and webinars — keeping our community at the cutting edge of nutrition science.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-section">
+    <p class="section-label">The People Behind the Plates</p>
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&q=80" alt="Ananya Mehta">
+        <h3>Ananya Mehta</h3>
+        <span>Co-Founder & Head Nutritionist</span>
+        <p>MSc in Clinical Nutrition from AIIMS. Passionate about using food to prevent and reverse lifestyle disease.</p>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&q=80" alt="Rohan Kapoor">
+        <h3>Rohan Kapoor</h3>
+        <span>Co-Founder & Executive Chef</span>
+        <p>Trained at Le Cordon Bleu Paris. Believes every vegetarian dish should be a celebration of colour and flavour.</p>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&q=80" alt="Sara Chen">
+        <h3>Sara Chen</h3>
+        <span>Lead Dietitian & Content Director</span>
+        <p>Registered Dietitian with 12 years' clinical experience. She translates complex science into practical, everyday advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="nav-logo" style="margin-bottom:14px">
+          <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:34px;height:34px">
+            <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+            <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+            <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+          </svg>
+          <div><div class="nav-logo-text" style="font-size:1.35rem">Nutri<span style="color:var(--green-bright)">Veg</span></div><span class="nav-logo-tagline">Plant-Powered Living</span></div>
+        </div><p>Empowering people worldwide to live healthier, happier lives through the extraordinary power of plant-based nutrition.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('meals')">Meal Plans</a></li><li><a onclick="showPage('recipes')">Recipes</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a>Nutrition Guide</a></li><li><a>Grocery Lists</a></li><li><a>Cooking Tips</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a>FAQ</a></li><li><a onclick="showPage('contact')">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NutriVeg. All rights reserved.</p><div class="social-row"><div class="social-btn">🐦</div><div class="social-btn">📸</div><div class="social-btn">📘</div></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ MEAL PLANS PAGE ═══════════════ -->
+<div id="page-meals" class="page">
+
+  <div class="banner" style="height:70vh">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1600&q=85" alt="Healthy meal prep">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-eyebrow">📋 Meal Planning</div>
+      <h1 class="banner-title">Your Week,<br><em>Perfectly Planned.</em></h1>
+      <p class="banner-subtitle">Personalised vegetarian meal plans crafted by dietitians. Save time, eat better, and never wonder "what's for dinner?" again.</p>
+      <a class="btn-primary" href="#">Choose Your Plan</a>
+    </div>
+  </div>
+
+  <section class="plans-intro">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Three Simple Steps to Better Eating</h2>
+    <div class="divider" style="margin:20px auto 20px"></div>
+    <p class="section-body">Choose a plan that matches your health goals, receive a fully customised weekly menu with a shopping list, and cook delicious meals every day with our step-by-step guidance.</p>
+  </section>
+
+  <section class="plans-grid-section">
+    <p class="section-label">Our Plans</p>
+    <h2 class="section-title">Find Your Perfect Fit</h2>
+    <div class="divider"></div>
+    <div class="plans-grid">
+
+      <div class="plan-card">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80" alt="Starter plan">
+        <div class="plan-body">
+          <h3>Green Starter</h3>
+          <div class="tagline">Perfect for beginners</div>
+          <p>A gentle introduction to plant-based eating with familiar flavours and simple, quick-to-prepare meals designed to build confidence in the kitchen.</p>
+          <ul class="plan-features">
+            <li>7 days of balanced meals</li>
+            <li>Automated grocery list</li>
+            <li>Under 30-minute recipes</li>
+            <li>Macro breakdown included</li>
+          </ul>
+          <div class="plan-price">Free <small>/ forever</small></div>
+          <a class="btn-plan outline-plan" href="#">Get Started</a>
+        </div>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Vitality plan">
+        <div class="plan-body">
+          <h3>Vitality Pro</h3>
+          <div class="tagline">For serious health goals</div>
+          <p>Full personalisation based on your health data, dietary restrictions, and fitness targets. Dietitian-reviewed and adjusted fortnightly.</p>
+          <ul class="plan-features">
+            <li>Fully personalised menus</li>
+            <li>Calorie & macro targeting</li>
+            <li>Weekly dietitian check-in</li>
+            <li>Exclusive recipe library</li>
+            <li>Progress tracking dashboard</li>
+          </ul>
+          <div class="plan-price">₹799 <small>/ month</small></div>
+          <a class="btn-plan" href="#">Start Free Trial</a>
+        </div>
+      </div>
+
+      <div class="plan-card">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&q=80" alt="Family plan">
+        <div class="plan-body">
+          <h3>Family Feast</h3>
+          <div class="tagline">Feeds 2–6 people</div>
+          <p>Batch-cook friendly, budget-conscious meal plans designed to satisfy every palate at the table — from picky toddlers to health-conscious adults.</p>
+          <ul class="plan-features">
+            <li>Scaled for 2–6 servings</li>
+            <li>Kid-approved recipes</li>
+            <li>Batch cooking guides</li>
+            <li>One consolidated shop</li>
+          </ul>
+          <div class="plan-price">₹1,199 <small>/ month</small></div>
+          <a class="btn-plan outline-plan" href="#">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Weekly Schedule -->
+  <section class="schedule-section">
+    <p class="section-label">Sample Schedule</p>
+    <h2 class="section-title">A Week with Vitality Pro</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="meal-type">Monday</td><td>Mango turmeric smoothie bowl</td><td>Lentil soup with crusty sourdough</td><td>Thai green curry with jasmine rice</td></tr>
+        <tr><td class="meal-type">Tuesday</td><td>Avocado toast with poached eggs</td><td>Rainbow Buddha bowl</td><td>Mushroom & spinach risotto</td></tr>
+        <tr><td class="meal-type">Wednesday</td><td>Overnight oats with berries</td><td>Greek salad with feta & olives</td><td>Paneer tikka masala</td></tr>
+        <tr><td class="meal-type">Thursday</td><td>Banana walnut pancakes</td><td>Roasted vegetable wrap</td><td>Spaghetti arrabbiata</td></tr>
+        <tr><td class="meal-type">Friday</td><td>Chia pudding with kiwi</td><td>Chickpea & kale Caesar salad</td><td>Stuffed bell peppers with quinoa</td></tr>
+        <tr><td class="meal-type">Saturday</td><td>Veggie omelette with herbs</td><td>Caprese sandwich with pesto</td><td>Vegetable stir-fry with tofu</td></tr>
+        <tr><td class="meal-type">Sunday</td><td>French toast with maple syrup</td><td>Minestrone soup</td><td>Dal makhani with garlic naan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="nav-logo" style="margin-bottom:14px">
+          <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:34px;height:34px">
+            <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+            <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+            <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+          </svg>
+          <div><div class="nav-logo-text" style="font-size:1.35rem">Nutri<span style="color:var(--green-bright)">Veg</span></div><span class="nav-logo-tagline">Plant-Powered Living</span></div>
+        </div><p>Empowering people worldwide to live healthier, happier lives through plant-based nutrition.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('meals')">Meal Plans</a></li><li><a onclick="showPage('recipes')">Recipes</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a>Nutrition Guide</a></li><li><a>Grocery Lists</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a>FAQ</a></li><li><a onclick="showPage('contact')">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NutriVeg. All rights reserved.</p><div class="social-row"><div class="social-btn">🐦</div><div class="social-btn">📸</div><div class="social-btn">📘</div></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ RECIPES PAGE ═══════════════ -->
+<div id="page-recipes" class="page">
+
+  <div class="banner" style="height:70vh">
+    <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=1600&q=85" alt="Colourful food spread">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-eyebrow">🍽️ Recipe Collection</div>
+      <h1 class="banner-title">500+ Recipes.<br><em>Infinite Flavour.</em></h1>
+      <p class="banner-subtitle">From comforting bowls to elegant dinner-party showstoppers — every dish celebrates the beauty and bounty of plants.</p>
+    </div>
+  </div>
+
+  <section class="recipes-filter">
+    <p class="section-label">Browse by Category</p>
+    <h2 class="section-title">Find Your Next Favourite</h2>
+    <div class="divider"></div>
+    <div class="filter-row">
+      <button class="filter-btn active">All Recipes</button>
+      <button class="filter-btn">🥗 Salads & Bowls</button>
+      <button class="filter-btn">🍲 Soups & Stews</button>
+      <button class="filter-btn">🍝 Pasta & Noodles</button>
+      <button class="filter-btn">🍛 Curries</button>
+      <button class="filter-btn">🥞 Breakfast</button>
+      <button class="filter-btn">🧁 Desserts</button>
+      <button class="filter-btn">⚡ Under 20 min</button>
+    </div>
+  </section>
+
+  <section class="recipes-big-grid">
+    <div class="recipes-grid">
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Buddha Bowl">
+        <div class="card-body">
+          <span class="recipe-tag">Bowl</span> <span class="difficulty easy">Easy</span>
+          <h3>Rainbow Buddha Bowl</h3>
+          <p>Crispy chickpeas, roasted sweet potato, shredded purple cabbage, avocado, and a silky tahini-lemon dressing.</p>
+          <div class="recipe-stats"><span>⏱ 25 min</span><span>🔥 420 kcal</span><span>👤 2 servings</span></div>
+        </div>
+      </div>
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80" alt="Pasta">
+        <div class="card-body">
+          <span class="recipe-tag">Pasta</span> <span class="difficulty easy">Easy</span>
+          <h3>Spring Vegetable Pasta</h3>
+          <p>Pappardelle tossed with asparagus, garden peas, lemon zest, fresh mint, and a cloud of whipped ricotta.</p>
+          <div class="recipe-stats"><span>⏱ 20 min</span><span>🔥 510 kcal</span><span>👤 4 servings</span></div>
+        </div>
+      </div>
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Curry">
+        <div class="card-body">
+          <span class="recipe-tag">Curry</span> <span class="difficulty medium">Medium</span>
+          <h3>Golden Lentil Dhal</h3>
+          <p>Red lentils slow-simmered in coconut milk with turmeric, ginger, and a fragrant tarka of toasted spices.</p>
+          <div class="recipe-stats"><span>⏱ 35 min</span><span>🔥 380 kcal</span><span>👤 4 servings</span></div>
+        </div>
+      </div>
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80" alt="Salad">
+        <div class="card-body">
+          <span class="recipe-tag">Salad</span> <span class="difficulty easy">Easy</span>
+          <h3>Roasted Beetroot Salad</h3>
+          <p>Caramelised beetroot, crumbled goat's cheese, candied walnuts, and peppery rocket with a balsamic glaze.</p>
+          <div class="recipe-stats"><span>⏱ 40 min</span><span>🔥 310 kcal</span><span>👤 2 servings</span></div>
+        </div>
+      </div>
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80" alt="Toast">
+        <div class="card-body">
+          <span class="recipe-tag">Breakfast</span> <span class="difficulty easy">Easy</span>
+          <h3>Smashed Avocado Toast</h3>
+          <p>Sourdough topped with whipped ricotta, smashed avocado, pickled chilli, micro herbs, and a jammy soft-boiled egg.</p>
+          <div class="recipe-stats"><span>⏱ 10 min</span><span>🔥 340 kcal</span><span>👤 1 serving</span></div>
+        </div>
+      </div>
+      <div class="recipe-full-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza">
+        <div class="card-body">
+          <span class="recipe-tag">Mains</span> <span class="difficulty medium">Medium</span>
+          <h3>Vegetable Stone-Baked Pizza</h3>
+          <p>Hand-stretched dough with san marzano tomatoes, fresh mozzarella, courgette, roasted peppers, and fresh basil.</p>
+          <div class="recipe-stats"><span>⏱ 45 min</span><span>🔥 590 kcal</span><span>👤 2 servings</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <div class="newsletter-section">
+    <h2>New Recipes Every Week</h2>
+    <p>Join 10,000+ food lovers and get fresh recipes delivered straight to your inbox every Monday morning.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe Free</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="nav-logo" style="margin-bottom:14px">
+          <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:34px;height:34px">
+            <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+            <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+            <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+          </svg>
+          <div><div class="nav-logo-text" style="font-size:1.35rem">Nutri<span style="color:var(--green-bright)">Veg</span></div><span class="nav-logo-tagline">Plant-Powered Living</span></div>
+        </div><p>Empowering people worldwide to live healthier, happier lives through plant-based nutrition.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('meals')">Meal Plans</a></li><li><a onclick="showPage('recipes')">Recipes</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a>Nutrition Guide</a></li><li><a>Grocery Lists</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a>FAQ</a></li><li><a onclick="showPage('contact')">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NutriVeg. All rights reserved.</p><div class="social-row"><div class="social-btn">🐦</div><div class="social-btn">📸</div><div class="social-btn">📘</div></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="banner" style="height:65vh">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=85" alt="Fresh herbs and vegetables">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-eyebrow">✉️ Get in Touch</div>
+      <h1 class="banner-title">We'd Love to<br><em>Hear from You.</em></h1>
+      <p class="banner-subtitle">Questions about a recipe, need help with your meal plan, or just want to say hello? Our team typically responds within 24 hours.</p>
+    </div>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <p class="section-label">Contact Details</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="divider"></div>
+      <p>Whether you have a question, a suggestion, or simply want to share how NutriVeg has changed your life — we are always here to listen and help.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Our Office</strong>
+          <span>NutriVeg HQ, 12 Green Lane,<br>Bandra West, Mumbai 400 050</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail-text">
+          <strong>Email Us</strong>
+          <span>hello@nutriveg.com<br>support@nutriveg.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Call Us</strong>
+          <span>+91 98765 43210<br>Mon–Fri, 9 AM – 6 PM IST</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">💬</div>
+        <div class="contact-detail-text">
+          <strong>Live Chat</strong>
+          <span>Available on the app<br>Mon–Sun, 8 AM – 10 PM IST</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-area">
+      <h2 class="form-title">Send Us a Message</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Ananya">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Mehta">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Topic</label>
+        <select>
+          <option>Recipe Question</option>
+          <option>Meal Plan Help</option>
+          <option>Account & Billing</option>
+          <option>Partnership Enquiry</option>
+          <option>Media & Press</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell us how we can help…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="this.textContent='Message Sent! ✅'; this.style.background='#2D6A4F'">Send Message</button>
+    </div>
+  </div>
+
+  <!-- Map placeholder -->
+  <div class="map-section">
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p>NutriVeg HQ — Bandra West, Mumbai</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="nav-logo" style="margin-bottom:14px">
+          <svg class="nav-logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:34px;height:34px">
+            <circle cx="21" cy="21" r="21" fill="#1B4332"/>
+            <path d="M21 8 C28 12, 34 18, 30 26 C26 34, 14 34, 12 26 C10 18, 14 10, 21 8Z" fill="#52B788"/>
+            <path d="M21 8 L21 32" stroke="#B7E4C7" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M21 16 L26 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L27 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 24 L26 22" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 16 L16 12" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 20 L15 17" stroke="#B7E4C7" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M21 32 C21 36, 18 38, 16 38" stroke="#D4A853" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="37" r="1.2" fill="#D4A853" opacity="0.7"/>
+          </svg>
+          <div><div class="nav-logo-text" style="font-size:1.35rem">Nutri<span style="color:var(--green-bright)">Veg</span></div><span class="nav-logo-tagline">Plant-Powered Living</span></div>
+        </div><p>Empowering people worldwide to live healthier, happier lives through plant-based nutrition.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About Us</a></li><li><a onclick="showPage('meals')">Meal Plans</a></li><li><a onclick="showPage('recipes')">Recipes</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a>Nutrition Guide</a></li><li><a>Grocery Lists</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a>FAQ</a></li><li><a onclick="showPage('contact')">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NutriVeg. All rights reserved.</p><div class="social-row"><div class="social-btn">🐦</div><div class="social-btn">📸</div><div class="social-btn">📘</div></div></div>
+  </footer>
+</div>
+
+<script>
+  function showPage(name) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' + name).classList.add('active');
+    // Update nav links
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const map = { home: 0, about: 1, meals: 2, recipes: 3, contact: 4 };
+    const links = document.querySelectorAll('.nav-links a');
+    if (links[map[name]]) links[map[name]].classList.add('active');
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Filter button behaviour on recipes page
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
